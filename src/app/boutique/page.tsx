@@ -5,7 +5,7 @@ import { ShopClient } from "@/components/ShopClient";
 
 export const metadata: Metadata = {
   title: "Boutique – tous nos objets avec cachette",
-  description: "Parcourez les 20 objets CacheZone : livres, horloges, coffres, accessoires. Filtres par prix et catégorie.",
+  description: "Parcourez nos objets CacheZone : livres, horloges, coffres, accessoires. Filtres par prix et catégorie.",
   alternates: { canonical: "/boutique" },
 };
 

@@ -19,7 +19,7 @@ npm run pricing    # régénère docs/PRICING.md
 
 | Élément | État |
 |---|---|
-| Catalogue 20 produits, filtres, tri, recherche, favoris, panier persistant | Fonctionnel (données dans `src/data/products.ts`) |
+| Catalogue de 18 produits, filtres, tri, recherche, favoris, panier persistant | Fonctionnel (données dans `src/data/products.ts`) |
 | Calcul panier : sous-total, remise lot, livraison, total | Fonctionnel (`src/lib/cart-math.ts`, recalculé côté serveur au paiement) |
 | Paiement Stripe Checkout | Préparé (`src/app/api/checkout`), **à tester en mode test Stripe**. Sans `STRIPE_SECRET_KEY` : erreur claire, aucun faux paiement |
 | Confirmation de commande | Affichée uniquement si Stripe confirme `paid` côté serveur |
