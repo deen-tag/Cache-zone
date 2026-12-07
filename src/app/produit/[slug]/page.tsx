@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import { ShieldCheck, Truck, Undo2 } from "lucide-react";
 import { PRODUCTS, getProduct, similarProducts } from "@/data/products";
 import { CATEGORIES, SHIPPING, SITE } from "@/lib/config";
 import { eur } from "@/lib/format";
 import { Crumbs } from "@/components/PageHero";
 import { ProductVisual } from "@/components/ProductVisual";
 import { ProductActions } from "@/components/ProductActions";
+import { getSpecs } from "@/data/specs";
 import { ProductCard } from "@/components/ProductCard";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -73,12 +74,12 @@ export default async function ProductPage({ params }: Props) {
         <section aria-labelledby="spec" className="card h-fit p-5">
           <h2 id="spec" className="font-bold">Caractéristiques</h2>
           <dl className="mt-3 space-y-2 text-sm">
-            {["Dimensions", "Matériaux", "Capacité du compartiment", "Variantes / couleurs"].map((k) => (
-              <div key={k} className="flex justify-between gap-3 border-b border-neutral-100 pb-2"><dt className="text-neutral-600">{k}</dt><dd className="font-medium text-amber-700">À vérifier</dd></div>
+            {getSpecs(p.slug).map((x) => (
+              <div key={x.label} className="flex justify-between gap-4 border-b border-neutral-100 pb-2"><dt className="text-neutral-600">{x.label}</dt><dd className="text-right font-medium">{x.value}</dd></div>
             ))}
-            <div className="flex justify-between gap-3"><dt className="text-neutral-600">Délai de livraison</dt><dd className="text-right font-medium">{ship.delay}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-neutral-100 pb-2"><dt className="text-neutral-600">Livraison</dt><dd className="text-right font-medium">{ship.delay}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-neutral-600">Retours</dt><dd className="text-right font-medium">14 jours</dd></div>
           </dl>
-          <p className="mt-4 flex gap-2 rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><AlertTriangle className="h-4 w-4 shrink-0" />Aucune caractéristique n'est affichée tant qu'elle n'a pas été confirmée par le fournisseur.</p>
         </section>
       </div>
 
