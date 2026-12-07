@@ -82,17 +82,17 @@ export function ShopClient({ fixedCategory }: { fixedCategory?: CategorySlug }) 
   );
 
   return (
-    <div className="container-cz grid gap-8 py-8 lg:grid-cols-[250px_1fr]">
+    <div className="container-cz grid grid-cols-[minmax(0,1fr)] gap-8 py-8 lg:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="hidden lg:block"><div className="card sticky top-24 p-5">{filters}</div></aside>
       <div>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-neutral-600" aria-live="polite">{list.length} produit{list.length > 1 ? "s" : ""}</p>
           <div className="flex items-center gap-2">
             <button onClick={() => setShowFilters((s) => !s)} className="btn-outline !px-3 !py-2 lg:hidden" aria-expanded={showFilters}>
               <SlidersHorizontal className="h-4 w-4" /> Filtres
             </button>
             <label className="sr-only" htmlFor="sort">Trier par</label>
-            <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)} className="input !w-auto !py-2">
+            <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)} className="input !w-auto !max-w-[11rem] !py-2">
               {SORTS.map((s) => <option key={s.id} value={s.id}>Trier : {s.label}</option>)}
             </select>
           </div>

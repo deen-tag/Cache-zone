@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root{--cz-ink:#111014;--cz-violet:#7138d8;--cz-lilac:#a987f5;--cz-paper:#faf9f7;--cz-line:#e9e5ee;--cz-muted:#77727f}
+html,body{overflow-x:clip}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;background:var(--cz-paper)}
 body{background:var(--cz-paper);color:var(--cz-ink);font-family:var(--font-inter),system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,h3,h4{font-family:var(--font-sora),var(--font-inter),sans-serif;letter-spacing:-.04em}
